@@ -1,0 +1,20 @@
+services:
+  frontend:
+    build: ../Day2/react-app
+    ports:
+      - "3000:80"
+
+  backend:
+    build: ../Day2/express-app
+    ports:
+      - "5000:5000"
+    environment:
+      MONGO_URL: mongodb://mongodb:27017/mydatabase
+
+  mongodb:
+    image: mongo:latest
+    volumes:
+      - mongodb-data:/data/db
+
+volumes:
+  mongodb-data:
